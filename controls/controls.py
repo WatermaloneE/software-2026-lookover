@@ -1,9 +1,9 @@
-import pygame
+import pygame  # type: ignore
 import copy  # for deep copying the default config to avoid mutating it when creating new Controller instances
 import numpy as np
 
 try:
-    from defaultConfig import ACTION_TO_DOF
+    from default_config import ACTION_TO_DOF
 except ImportError:
     ACTION_TO_DOF = {}
 
@@ -24,19 +24,28 @@ class Controller:
         }
         self.keys_held = set()  # Track currently held keys for repeat handling
         self.action_function_map = {}  # Map actions to their corresponding functions
-        pygame.display.iconify()    # immediately minimizes it
-        self.dofToIndex = {"surge": 0, "sway": 1, "heave": 2, "roll": 3, "pitch": 4, "yaw": 5}
+        pygame.display.iconify()  # immediately minimizes it
+        self.dofToIndex = {
+            "surge": 0,
+            "sway": 1,
+            "heave": 2,
+            "roll": 3,
+            "pitch": 4,
+            "yaw": 5,
+        }
         self.keysHeld = set()  # Track currently held keys for repeat handling
-        self.actionFunctionMap = {} # Map actions to their corresponding functions
+        self.actionFunctionMap = {}  # Map actions to their corresponding functions
 
-    # Load configuration for input bindings
+        # Load configuration for input bindings
         if configFile is None:
             self.config = copy.deepcopy(defaultConfig)
         else:
             self.config = copy.deepcopy(
                 configFile
             )  # Load config from file if provided, otherwise use default
-            self.config = copy.deepcopy(configFile) # Load config from file if provided, otherwise use default
+            self.config = copy.deepcopy(
+                configFile
+            )  # Load config from file if provided, otherwise use default
 
             # Establishes joystick details if available
             joystick_count = pygame.joystick.get_count()
@@ -52,9 +61,7 @@ class Controller:
             else:
                 print("No joysticks connected. Using keyboard controls.")
                 print("Keyboard controls enabled.")
-                self.controller = (
-                    None  # Set controller to None to indicate we're using keyboard controls
-                )
+                self.controller = None  # Set controller to None to indicate we're using keyboard controls
 
     def findAction(self, inputType, inputKey):
         # Search through the config for the given input type then input key to find the corresponding action
@@ -134,8 +141,10 @@ class Controller:
                 )  # Enable key repeat with a delay of 200ms and interval of 50ms
 
                 self.keysHeld.add(pygame.key.name(event.key))
-                pygame.key.set_repeat(200, 50) # Enable key repeat with a delay of 200ms and interval of 50ms
-                
+                pygame.key.set_repeat(
+                    200, 50
+                )  # Enable key repeat with a delay of 200ms and interval of 50ms
+
                 if event.key == pygame.K_ESCAPE:
                     # escape key to quit the program
                     pygame.quit()
@@ -155,11 +164,7 @@ class Controller:
                 self.keys_held.discard(
                     pygame.key.name(event.key)
                 )  # Remove key from held set on release
-            """""" """""" """""" """'
-=======
-                self.keysHeld.discard(pygame.key.name(event.key))  # Remove key from held set on release
-            ''''''''''''''''''''''
->>>>>>> 39bed7768b7c8fb63bf04fc8f2d91fb1667cb874
+
             elif event.type in (pygame.JOYDEVICEADDED, pygame.JOYDEVICEREMOVED):
                 pygame.joystick.quit()
                 pygame.joystick.init()
@@ -168,7 +173,6 @@ class Controller:
                     self.controller.init()
                 else:
                     self.controller = None
-            """ """""" """""" """""" ""
 
     # polls for inputs and check if it's connected to a movement action, if yes, change zero to 1 or -1 with respect to its index
     def readGamepad(self, vec):
@@ -222,8 +226,6 @@ class Controller:
                 dof, scale = ACTION_TO_DOF[action]
                 vec[self.dofToIndex[dof]] += scale
 
-
-    
     def get_input_vector(self):
         vec = np.zeros(6)
         if self.controller:

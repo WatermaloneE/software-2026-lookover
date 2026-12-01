@@ -1,4 +1,4 @@
-import pygame
+import pygame  # type: ignore
 
 # from dotenv import load_dotenv
 from controls.default_config import defaultConfig

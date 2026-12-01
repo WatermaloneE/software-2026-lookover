@@ -3,7 +3,7 @@ This file is for testing only.
 Use main.py to run the actual program. copy the code below to main.py and fine tune as necessary.
 """
 
-import pygame
+import pygame  # type: ignore
 from controls import Controller
 
 ctrls = Controller(0)
@@ -22,5 +22,7 @@ if __name__ == "__main__":
     while running:
         ctrls.handleEvents()
         vec = ctrls.get_input_vector()
-        print(vec)  # For testing, print the input vector to see the values being generated when keys are pressed. This should show a 6-element array corresponding to the DOFs based on the key presses.
-        clock.tick(10)  # Limit to 30 frames per second 
+        print(
+            vec
+        )  # For testing, print the input vector to see the values being generated when keys are pressed. This should show a 6-element array corresponding to the DOFs based on the key presses.
+        clock.tick(10)  # Limit to 30 frames per second

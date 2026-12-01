@@ -2,22 +2,24 @@ import socket
 import select
 from threading import Thread
 
-# The server's static IP address 
-HOST = "192.168.0.1" 
+# The server's static IP address
+HOST = "192.168.0.1"
 
-server_socket_list = [] # List of all server sockets objects
-listening_socks = [] # List of all listening sockets for select
-sending_socks = [] # List of all sending sockets for select
+server_socket_list = []  # List of all server sockets objects
+listening_socks = []  # List of all listening sockets for select
+sending_socks = []  # List of all sending sockets for select
+
 
 class ServerSocket:
     """Create and manage server sockets"""
+
     client_list = []
 
     def __init__(self, host, socket_port):
-        """Initialize a TCP socket """
-        self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM) # Get instance
-        self.socket.bind((host, port)) # Bind host and port
-        self.socket.listen(5) # Enables server to accept connections
+        """Initialize a TCP socket"""
+        self.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)  # Get instance
+        self.socket.bind((host, port))  # Bind host and port
+        self.socket.listen(5)  # Enables server to accept connections
 
         # For later use with select
         listening_socks.append(self.socket)
@@ -32,12 +34,12 @@ class ServerSocket:
         # Accept new connection: new socket obj and address bound on client-side
         # Connection architecture officially established
         conn, address = self.socket.accept()
-        print("Connection from " + str(address)) # Should be client's
+        print("Connection from " + str(address))  # Should be client's
 
-        data = conn.recv(1024).decode() # receive data <=1024 bytes
+        data = conn.recv(1024).decode()  # receive data <=1024 bytes
 
         # Create new client reference
-        client = {'cli_id': data, 'cli_socket': conn}
+        client = {"cli_id": data, "cli_socket": conn}
         print("from connected user " + str(data))
 
         # Create new thread for client
@@ -47,7 +49,7 @@ class ServerSocket:
     @staticmethod
     def handle_new_client(client):
         """Handle clients when on new thread"""
-        cli_socket = client['cli_socket']
+        cli_socket = client["cli_socket"]
         while True:
             # Listen for messages
             cli_msg = cli_socket.recv(1024).decode()
@@ -55,18 +57,17 @@ class ServerSocket:
             # Print for debugging purposes
             print(str(cli_msg))
 
-
     def send_message(self, recipient_id, message):
         """Send a message to one client"""
-        
 
     def broadcast_message(self, sender_id, message):
         """Broadcast a message to all clients (testing purposes)"""
         for cli in self.client_list:
-            cli_id = cli['cli_id']
-            cli_socket = cli['cli_socket']
+            cli_id = cli["cli_id"]
+            cli_socket = cli["cli_socket"]
             if cli_id != sender_id:
                 cli_socket.send(message.encode())
+
 
 def find_matching_ServerSocket_obj(sock):
     """Find the ServerSocket object that corresponds to the socket that select is listening to"""
@@ -75,11 +76,14 @@ def find_matching_ServerSocket_obj(sock):
             return server_obj
 
     return None
-        
+
+
 def read_multiple_sockets():
     """Read from multiple sockets using select"""
     try:
-        read_socks, write_socks, except_socks = select.select(listening_socks, [], [], 0.5)
+        read_socks, write_socks, except_socks = select.select(
+            listening_socks, [], [], 0.5
+        )
         print("read_socks: " + str(read_socks))
     except OSError as error:
         print(f"select failed: {error}")
@@ -90,11 +94,12 @@ def read_multiple_sockets():
         if server_obj is not None:
             server_obj.listen_for_client()
 
+
 # Testing
 if __name__ == "__main__":
-    port = 5000 
+    port = 5000
     for i in range(3):
-        server_socket = ServerSocket(HOST, port+i)
+        server_socket = ServerSocket(HOST, port + i)
 
     while True:
         read_multiple_sockets()

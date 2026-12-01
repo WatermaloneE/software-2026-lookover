@@ -6,21 +6,7 @@
 #
 # Each action: [primary, fallback]
 
-"""
-What this does:
-
-Binds the controller and keyboard actions to "degrees of freedom"
-Basaclly it will take the inputs for example "space" will go to "Up"
-"Up" is then binded to a "degree of freedom", a tuple with a "degree of freedom" and a scale
-The "degree of freedom" is then mapped to a index, that index is then use to access a certain position of the vec and then the scale is added to it
-
-
-
-
-"""
-
 defaultConfig = {
-
     "Controller": {
         "Up": [4, None],
         "Down": [2, None],
@@ -54,7 +40,7 @@ defaultConfig = {
         "Arm Open": ["f", None],
         "Arm Close": ["v", None],
         "Take Photo": ["return", None],
-    }
+    },
 }
 
 ACTION_TO_DOF = {
