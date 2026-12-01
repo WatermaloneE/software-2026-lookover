@@ -20,7 +20,7 @@ import cv2
 
 cap = cv2.VideoCapture(
     0
-)  # change this based on ip address of camera feed (ie. 0 for local webcam, or for rpi cam feed, use the ip address of the rpi followed by the port number)
+)  # change this based on ip address of camera feed (i.e. 0 for local webcam, or for rpi cam feed, use the ip address of the rpi followed by the port number)
 
 
 class Camera:
@@ -68,7 +68,7 @@ if __name__ == "__main__":
 
 """ 
 Unused Flask Solution
-# These two directories should be donwnloaded on the RPI, but are not necessary for the local machine
+# These two directories should be downloaded on the RPI, but are not necessary for the local machine
 import picamera2
 from flask import Flask, Response
 

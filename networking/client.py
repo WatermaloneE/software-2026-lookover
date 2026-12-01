@@ -30,7 +30,7 @@ class ClientSocket:
 
     def talk_to_server(self):
         """
-        Send over the client name then listen for messages on a seperate thread
+        Send over the client name then listen for messages on a separate thread
         while sending remains on main
         """
         self.client_socket.send(self.name.encode())  # send message
@@ -42,7 +42,7 @@ class ClientSocket:
         self.client_socket.send(cli_message.encode())
 
     def receive_message(self):
-        """Receive server info from a seperate thread"""
+        """Receive server info from a separate thread"""
         while True:
             server_message = self.client_socket.recv(1024).decode()
             if not str(server_message).strip():

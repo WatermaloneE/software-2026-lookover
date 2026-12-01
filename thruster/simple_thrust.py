@@ -1,7 +1,7 @@
-import pigpio  # type: ignore
 import time
+
 import numpy as np
-from threading import Thread
+import pigpio  # type: ignore
 
 # Inputs: [Surge, Sway, Heave, Roll, Pitch, Yaw]
 # Outputs: [FL, FR, BL, BR, MFL, MFR, MBL, MBR]
@@ -9,7 +9,7 @@ from threading import Thread
 # Angle factor 0.7 is 1/sqrt(2) for 45-degree vectored thrusters
 S = 0.707
 
-# Very brute force impelmentation of amperage limits (according to T200 docs, max amperage is ~23A at full throttle)
+# Very brute force implementation of amperage limits (according to T200 docs, max amperage is ~23A at full throttle)
 ESC_MAX = 1712  # Max pulse width for ESC (1900 microseconds)
 ESC_MIN = 1288  # Min pulse width for ESC (1100 microseconds)
 ESC_NEUTRAL = 1500  # Neutral pulse width for ESC (1500 microseconds)
@@ -37,9 +37,9 @@ class Thruster:
     """Class to control thrusters using the mixer and GPIO pins"""
 
     def __init__(self, pigpio_ip, pigpio_port, mixer, thruster_pins):
-        # intialize pigpio
+        # initialize pigpio
         try:
-            self.pi = pigpio.pi(pigpio_ip, pigpio_port)  # self.pi intalize
+            self.pi = pigpio.pi(pigpio_ip, pigpio_port)  # self.pi initialize
         except:
             print("Failed to connect to pigpio daemon")
 
